@@ -2,10 +2,311 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vishv's Homepage</title>
+  <meta name="description" content="Vishv Ullas — young coder, game maker, and builder of cool stuff.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #12131c;
+      --panel: #1b1d2a;
+      --ink: #f3efe6;
+      --muted: #a9a8b8;
+      --orange: #ff8a2a;
+      --pink: #ff4fa3;
+      --teal: #4fe0c8;
+      --line: #2c2f42;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--orange); }
+
+    /* ---------- nav ---------- */
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo span { color: var(--orange); }
+    nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    nav ul a:hover { color: var(--ink); }
+
+    /* ---------- hero ---------- */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+      margin: 0 0 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+      text-wrap: balance;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--orange), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lede {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 34ch;
+      margin: 0 0 30px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #1a1205;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      transition: transform .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .photo figcaption a { color: var(--ink); }
+
+    .photo {
+      margin: 0;
+      position: relative;
+    }
+    .photo img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 30px 80px -20px rgba(255, 79, 163, 0.35), 0 0 0 1px var(--line);
+    }
+    .photo figcaption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(18, 19, 28, 0.82);
+      backdrop-filter: blur(6px);
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--ink);
+    }
+    .photo figcaption b { color: var(--teal); font-weight: 500; }
+
+    /* ---------- article ---------- */
+    .article-wrap {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, #161824 0%, var(--bg) 100%);
+    }
+    article {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 24px 96px;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    article h2 {
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: clamp(32px, 4.4vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 32px;
+      text-wrap: balance;
+    }
+    article h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 24px;
+      margin: 48px 0 12px;
+      color: var(--ink);
+    }
+    article p {
+      font-size: 18px;
+      color: #dcd8e4;
+      margin: 0 0 22px;
+    }
+    article p.intro::first-letter {
+      font-family: var(--serif);
+      font-weight: 800;
+      float: left;
+      font-size: 64px;
+      line-height: 0.9;
+      padding: 6px 10px 0 0;
+      color: var(--orange);
+    }
+    blockquote {
+      margin: 40px 0;
+      padding: 4px 0 4px 24px;
+      border-left: 3px solid var(--pink);
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .code-card {
+      margin: 36px 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--ink);
+    }
+    .c { color: #6f7390; }
+    .k { color: var(--pink); }
+    .f { color: var(--teal); }
+    .s { color: var(--orange); }
+
+    .thanks {
+      margin-top: 56px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--orange);
+      border-radius: 14px;
+      padding: 26px 28px 6px;
+    }
+    .thanks h3 { margin-top: 0; color: var(--orange); }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer .mono { font-family: var(--mono); color: var(--teal); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 16px; }
+      .hero .photo { order: -1; }
+      nav ul { gap: 18px; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Welcome to Vishv's Website!</h1>
-  <p>Under construction — Shinobi Rooftop Runner coming soon.</p>
+
+  <nav>
+    <a class="logo" href="#">vishv<span>@</span>funk-station</a>
+    <ul>
+      <li><a href="#story">My Story</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="https://shinobi-runner.vishvullas.com">Play my game</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="kicker">&gt; npm run dev</p>
+      <h1>Hi, I'm Vishv. I build <em>cool stuff.</em></h1>
+      <p class="lede">Coder, game maker, and all-around creator. I turn ideas into things my friends and family can actually play with.</p>
+      <div class="actions">
+        <a class="btn" href="https://shinobi-runner.vishvullas.com">Play Shinobi Rooftop Runner</a>
+        <a class="btn btn-ghost" href="#story">Read my story</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="images/vishv-coding.jpg" alt="Vishv smiling at his desk in a holiday hat, with code for Shinobi Rooftop Runner on his monitor">
+      <figcaption><b>now playing:</b> <a href="https://shinobi-runner.vishvullas.com">Shinobi Rooftop Runner</a></figcaption>
+    </figure>
+  </header>
+
+  <div class="article-wrap">
+    <article id="story">
+      <p class="meta">MY STORY · 3 MIN READ</p>
+      <h2>How one summer turned into a love for building things</h2>
+
+      <p class="intro">It all started the summer after 5th grade. School was out, the days were long, and I had a lot of time to try something new. That something turned out to be coding. I wrote my first few lines, hit run, and watched the computer do exactly what I told it to. I was hooked right away.</p>
+
+      <p>What surprised me most was how much it felt like making art. With code, a blank screen could turn into almost anything: a game, a little tool, a goofy animation. The only limit was my imagination (and, okay, sometimes the bugs).</p>
+
+      <h3>From first lines to real projects</h3>
+
+      <p>That summer was just the beginning. I kept coding long after school started again, and I've loved it ever since. Every project taught me something new, and every new thing I learned gave me ideas for the next project. Errors stopped feeling like failures and started feeling like puzzles to solve.</p>
+
+      <div class="code-card"><span class="c">// Shinobi Rooftop Runner - Funk Edition</span>
+<span class="k">class</span> <span class="f">Shinobi</span> <span class="k">extends</span> Player {
+  <span class="f">constructor</span>() {
+    <span class="k">super</span>({ speed: 12, style: <span class="s">'funk'</span> });
+  }
+  <span class="f">jump</span>() { <span class="k">if</span> (<span class="k">this</span>.onGround) <span class="k">this</span>.velocityY = -15; }
+}</div>
+
+      <h3>Built to share</h3>
+
+      <p>My favorite part of coding isn't just making things. It's sharing them. There's nothing better than handing a friend my laptop and watching them try a game I made, or showing my family something new I built and seeing them smile. Their reactions (and their ideas for what to add next) keep me going.</p>
+
+      <blockquote>The best part of building something is the moment you get to show it to someone else.</blockquote>
+
+      <h3>Always creating</h3>
+
+      <p>I'm a creative person, and coding is one of my favorite ways to express that. I love dreaming up new ideas and figuring out how to bring them to life, whether that's a ninja leaping across rooftops or something nobody has thought of yet. If I can imagine it, I want to try building it.</p>
+
+      <p id="projects">My latest project is <strong>Shinobi Rooftop Runner</strong>, a fast, funky platformer where a ninja leaps across the rooftops. You can play it right now <a href="https://shinobi-runner.vishvullas.com">right here</a>! And this is only the start: there's a lot more cool stuff on the way.</p>
+
+      <div class="thanks">
+        <h3>Thank you!</h3>
+        <p>A special thank you to Badri for helping me get started, encouraging me every step of the way, and always being up for testing my latest creation. Thanks also to all my family and friends for playing my games and sharing ideas, and to you for visiting my site!</p>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p>Made with code and creativity by Vishv · <span class="mono">vishvullas.com</span></p>
+  </footer>
+
 </body>
 </html>
