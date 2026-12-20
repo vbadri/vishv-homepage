@@ -50,7 +50,9 @@
       text-decoration: none;
     }
     .logo span { color: var(--orange); }
-    nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+    nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+    /* margins instead of flex gap: Safari < 14.1 ignores gap in flexbox */
+    nav ul li + li { margin-left: 26px; }
     nav ul a {
       color: var(--muted);
       text-decoration: none;
@@ -90,6 +92,10 @@
       background: linear-gradient(90deg, var(--orange), var(--pink));
       -webkit-background-clip: text;
       background-clip: text;
+      /* keep "cool stuff." on one line and repaint the gradient per line (older Safari) */
+      white-space: nowrap;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
       color: transparent;
     }
     .hero p.lede {
@@ -110,7 +116,8 @@
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions { display: flex; flex-wrap: wrap; margin-bottom: -12px; }
+    .actions .btn { margin: 0 12px 12px 0; }
     .photo figcaption a { color: var(--ink); }
 
     .photo {
@@ -233,8 +240,13 @@
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 16px; }
       .hero .photo { order: -1; }
-      nav ul { gap: 18px; }
+      nav ul li + li { margin-left: 18px; }
     }
+    @media (max-width: 520px) {
+      nav { flex-wrap: wrap; }
+      nav ul { width: 100%; margin-top: 10px; }
+    }
+    .logo, nav ul a { white-space: nowrap; }
   </style>
 </head>
 <body>
